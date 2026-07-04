@@ -1,0 +1,16 @@
+services:
+  agent-api:
+    container_name: content_creator_agent
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    networks:
+      - content_creator_agent-network
+
+networks:
+  content_creator_agent-network:
+    name: content_creator_agent-network
